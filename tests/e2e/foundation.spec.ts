@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test'
 test('loads the shell and navigates through a foundation route', async ({ page }) => {
   await page.goto('./#/')
   await expect(page.getByRole('heading', { name: 'Test local persistence safely.' })).toBeVisible()
-  await page.getByRole('link', { name: 'Library' }).click()
+  await page.getByRole('link', { name: 'Library', exact: true }).click()
   await expect(page.getByRole('heading', { name: 'Folders' })).toBeVisible()
 })
 

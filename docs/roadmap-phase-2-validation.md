@@ -14,9 +14,9 @@
 |TypeScript type check|Passed|Completed locally on Windows|
 |Vitest suite|Passed|3 test files and 7 tests passed|
 |Production build|Passed|Vite production build completed successfully|
-|Playwright Chromium|Pending||
-|Playwright WebKit|Pending||
-|Playwright iPhone emulation|Pending||
+|Playwright Chromium|Passed|Navigation, manifest, and IndexedDB reload-persistence tests passed|
+|Playwright WebKit|Passed|Navigation, manifest, and IndexedDB reload-persistence tests passed|
+|Playwright iPhone emulation|Passed|Navigation, manifest, and IndexedDB reload-persistence tests passed|
 
 ## Manual Windows validation
 
