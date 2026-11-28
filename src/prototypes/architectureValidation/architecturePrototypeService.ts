@@ -1,7 +1,6 @@
-import Dexie from 'dexie'
 import {
-  architecturePrototypeDb,
-  ARCHITECTURE_PROTOTYPE_DB_NAME,
+  getArchitecturePrototypeDb,
+  resetArchitecturePrototypeDb,
 } from './architecturePrototypeDb'
 import {
   createPersistenceCheckRecord,
@@ -23,10 +22,11 @@ export class PrototypeOperationFailure extends Error {
 
 export async function writePersistenceCheck(value: string): Promise<PersistenceCheckRecord> {
   try {
-    const existing = await architecturePrototypeDb.persistenceChecks.get(PERSISTENCE_CHECK_ID)
+    const db = getArchitecturePrototypeDb()
+    const existing = await db.persistenceChecks.get(PERSISTENCE_CHECK_ID)
     const record = createPersistenceCheckRecord(value, existing, new Date().toISOString())
-    await architecturePrototypeDb.persistenceChecks.put(record)
-    const verified = await architecturePrototypeDb.persistenceChecks.get(PERSISTENCE_CHECK_ID)
+    await db.persistenceChecks.put(record)
+    const verified = await db.persistenceChecks.get(PERSISTENCE_CHECK_ID)
     if (!verified) throw new Error('The write completed, but the record could not be verified by reading it back.')
     return verified
   } catch (error) {
@@ -37,7 +37,7 @@ export async function writePersistenceCheck(value: string): Promise<PersistenceC
 
 export async function readPersistenceCheck(): Promise<PersistenceCheckRecord | undefined> {
   try {
-    return await architecturePrototypeDb.persistenceChecks.get(PERSISTENCE_CHECK_ID)
+    return await getArchitecturePrototypeDb().persistenceChecks.get(PERSISTENCE_CHECK_ID)
   } catch (error) {
     throw new PrototypeOperationFailure('Read stored record', error)
   }
@@ -45,7 +45,7 @@ export async function readPersistenceCheck(): Promise<PersistenceCheckRecord | u
 
 export async function deletePersistenceCheck(): Promise<void> {
   try {
-    await architecturePrototypeDb.persistenceChecks.delete(PERSISTENCE_CHECK_ID)
+    await getArchitecturePrototypeDb().persistenceChecks.delete(PERSISTENCE_CHECK_ID)
   } catch (error) {
     throw new PrototypeOperationFailure('Delete test record', error)
   }
@@ -53,8 +53,7 @@ export async function deletePersistenceCheck(): Promise<void> {
 
 export async function deletePrototypeDatabase(): Promise<void> {
   try {
-    architecturePrototypeDb.close()
-    await Dexie.delete(ARCHITECTURE_PROTOTYPE_DB_NAME)
+    await resetArchitecturePrototypeDb()
   } catch (error) {
     throw new PrototypeOperationFailure('Delete prototype database', error)
   }

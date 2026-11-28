@@ -5,7 +5,7 @@ export const ARCHITECTURE_PROTOTYPE_DB_NAME = 'flashcard-architecture-prototype'
 export const ARCHITECTURE_PROTOTYPE_DB_VERSION = 1
 export const PERSISTENCE_CHECKS_STORE = 'persistenceChecks'
 
-class ArchitecturePrototypeDatabase extends Dexie {
+export class ArchitecturePrototypeDatabase extends Dexie {
   persistenceChecks!: EntityTable<PersistenceCheckRecord, 'id'>
 
   constructor() {
@@ -16,4 +16,15 @@ class ArchitecturePrototypeDatabase extends Dexie {
   }
 }
 
-export const architecturePrototypeDb = new ArchitecturePrototypeDatabase()
+let architecturePrototypeDb = new ArchitecturePrototypeDatabase()
+
+export function getArchitecturePrototypeDb(): ArchitecturePrototypeDatabase {
+  return architecturePrototypeDb
+}
+
+export async function resetArchitecturePrototypeDb(): Promise<void> {
+  architecturePrototypeDb.close()
+  await Dexie.delete(ARCHITECTURE_PROTOTYPE_DB_NAME)
+  architecturePrototypeDb = new ArchitecturePrototypeDatabase()
+  await architecturePrototypeDb.open()
+}
