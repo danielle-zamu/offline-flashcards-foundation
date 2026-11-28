@@ -1,5 +1,6 @@
 import { Navigate, Route, Routes } from 'react-router-dom'
 import { AppShell } from './components/layout/AppShell'
+import { ArchitectureValidationScreen } from './prototypes/architectureValidation/ArchitectureValidationScreen'
 import { PlaceholderScreen } from './screens/PlaceholderScreen'
 import { HomeScreen } from './screens/HomeScreen'
 
@@ -15,6 +16,7 @@ export default function App() {
     <Routes>
       <Route element={<AppShell />}>
         <Route index element={<HomeScreen />} />
+        <Route path="architecture-validation" element={<ArchitectureValidationScreen />} />
         {routes.map(([path, title]) => (
           <Route key={path} path={path} element={<PlaceholderScreen title={title} />} />
         ))}

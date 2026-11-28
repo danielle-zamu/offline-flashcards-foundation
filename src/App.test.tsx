@@ -4,9 +4,9 @@ import { describe, expect, it } from 'vitest'
 import App from './App'
 
 describe('application shell', () => {
-  it('renders the foundation home screen', () => {
+  it('renders the Phase 2 home screen', () => {
     render(<HashRouter><App /></HashRouter>)
-    expect(screen.getByRole('heading', { name: 'Your study space is ready.' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Test local persistence safely.' })).toBeInTheDocument()
     expect(screen.getByRole('navigation', { name: 'Primary navigation' })).toBeInTheDocument()
   })
 })
